@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #97d5f1, #dbe9ff);
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        animation: fadeIn 1.2s ease-in-out;
+      }
+
+      h2 {
+        font-size: 70px;
+        text-align: center;
+        margin: 40px 0 20px;
+        font-weight: bold;
+        color: #161622;
+        animation: slideDown 1s ease-in-out;
+      }
+
+      .menu-container {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        height: calc(100vh - 100px);
+      }
+
+      .menu-box {
+        text-align: center;
+        animation: fadeUp 1.2s ease-in-out;
+      }
+
+      .menu-box a {
+        display: block;
+        margin: 30px 0;
+        padding: 12px;
+        font-size: 60px;
+        font-weight: 400;
+        letter-spacing: 1rem;
+        line-height: 8rem;
+        color: rgb(47, 47, 117);
+        text-decoration: none;
+        position: relative;
+        transition: color 0.4s ease;
+      }
+
+      /* Hover animation with underline */
+      .menu-box a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 0%;
+        height: 4px;
+        background: #2f2f75;
+        border-radius: 2px;
+        transition: width 0.4s ease-in-out;
+      }
+
+      .menu-box a:hover {
+        color: #1d1d50;
+        transform: scale(1.05);
+      }
+
+      .menu-box a:hover::after {
+        width: 100%;
+      }
+
+      /* Active link underline */
+      .menu-box a.active::after {
+        width: 100%;
+        background: #1d1d50;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Our Projects</h2>
+    <div style="display: flex; justify-content: end; margin-right: 100px">
+      <button
+        onclick="window.location.href='./index.html'"
+        class="btn btn-primary"
+        style="font-size: 22px"
+      >
+        Close
+      </button>
+    </div>
+    <div class="container menu-container">
+      <div class="menu-box">
+        <a href="./index.html" class="active">Mount Fort</a>
+        <a href="./mount_capital.html">Mount Capital</a>
+        <a href="./mount_trading.html">Mount Trading</a>
+      </div>
+    </div>
+
+    <script>
+      // Add active underline effect on click
+      const links = document.querySelectorAll(".menu-box a");
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          links.forEach((l) => l.classList.remove("active"));
+          link.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

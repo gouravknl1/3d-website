@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mount Trading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background: #000;
+      }
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1; /* background */
+      }
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #3b82f6; /* Tailwind blue-500 */
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: transform 0.08s linear;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+        z-index: 9999;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <div id="cursor"></div>
+  <body class="text-white">
+    <!-- HEADER -->
+    <header
+      id="mainHeader"
+      class="fixed top-[15%] left-0 right-0 mx-20 z-50 rounded-2xl overflow-hidden shadow-xl transition-all duration-500"
+      style="height: 80px; background: transparent; backdrop-filter: blur(12px)"
+    >
+      <div
+        class="absolute inset-0 flex items-center justify-around px-3 text-white z-10"
+      >
+        <a
+          href="/"
+          class="text-2xl hover:text-indigo-400 md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent"
+          >MOUNT FORT</a
+        >
+        <a
+          href="/src/components/mount_capital.html"
+          class="text-2xl hover:text-indigo-400 md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent"
+          >MOUNT CAPITAL</a
+        >
+        <a
+          href="/src/components/mount_trading.html"
+          class="text-2xl hover:text-indigo-400 md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent"
+          >MOUNT TRADING</a
+        >
+        <nav class="hidden md:flex gap-8 text-lg font-medium">
+          <a
+            href="/src/components/menu.html"
+            class="text-2xl md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent hover:text-indigo-400"
+            >MENU</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative min-h-screen pt-64 px-6 z-10">
+      <div class="mx-auto max-w-5xl text-center">
+        <h1 class="text-5xl md:text-7xl tracking-tight mb-6">Mount Trading</h1>
+        <p class="text-white/80 text-lg md:text-4xl max-w-3xl mx-auto">
+          Explore advanced trading strategies, products, and services tailored
+          for modern markets. Join us and experience innovation in trading.
+        </p>
+      </div>
+
+      <!-- Services Section -->
+      <section
+        class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto"
+      >
+        <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-sm shadow-lg">
+          <img
+            src="https://i.pinimg.com/236x/74/0d/4d/740d4d932b1254cc5debfa6c5b1e8086.jpg"
+            alt="Service"
+            class="rounded-lg mb-4 w-full"
+          />
+          <h2 class="text-4xl font-bold text-pink-400 mb-3">
+            📊 Smart Trading
+          </h2>
+          <p class="text-3xl text-white/70">
+            Leverage AI-powered insights to make smarter trading decisions.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-sm shadow-lg">
+          <img
+            src="https://i.pinimg.com/236x/92/70/c0/9270c0c657f2f4d9500ad97d47e9d9f0.jpg"
+            alt="Service"
+            class="rounded-lg mb-4 w-full"
+          />
+          <h2 class="text-4xl font-bold text-green-400 mb-3">
+            💹 Real-time Markets
+          </h2>
+          <p class="text-3xl text-white/70">
+            Stay ahead with up-to-date live charts, prices, and analytics.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-sm shadow-lg">
+          <img
+            src="https://i.pinimg.com/236x/34/12/51/3412517bbb5d029fa4b27dcb13831185.jpg"
+            alt="Service"
+            class="rounded-lg mb-4 w-full"
+          />
+          <h2 class="text-4xl font-bold text-blue-400 mb-3">🤝 Partnerships</h2>
+          <p class="text-3xl text-white/70">
+            Collaborate with trusted partners to expand your portfolio.
+          </p>
+        </div>
+      </section>
+
+      <!-- FEATURED SECTIONS WITH 3D + CONTENT -->
+      <section
+        class="mt-28 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
+      >
+        <!-- Left side 3D -->
+        <div id="feature-3d-1" class="w-full h-[400px]">
+          <img
+            src="https://m.media-amazon.com/images/I/718-1-VUk7L._UF1000,1000_QL80_.jpg"
+            alt="Stock Analytics"
+            class="rounded-xl mb-6 shadow-lg"
+          />
+        </div>
+
+        <!-- Right side Content -->
+        <div>
+          <h2 class="text-3xl font-bold mb-4 text-pink-400">
+            AI-Powered Market Analytics
+          </h2>
+          <p class="text-white/70 leading-relaxed">
+            Our AI-driven analytics engine evaluates millions of data points
+            from financial markets to generate actionable insights. Traders can
+            access advanced forecasts, sentiment analysis, and risk assessments
+            in real-time, ensuring smarter decision-making and enhanced
+            profitability. This empowers both beginners and professionals to
+            stay ahead in volatile conditions with confidence and clarity.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="mt-28 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
+      >
+        <!-- Left side Content -->
+        <div>
+          <h2 class="text-3xl font-bold mb-4 text-green-400">
+            Next-Gen Crypto Trading
+          </h2>
+          <p class="text-white/70 leading-relaxed">
+            Experience high-speed crypto trading with cutting-edge security
+            protocols and automated bots. Our platform offers seamless
+            integration with major exchanges, deep liquidity, and cross-chain
+            support. Whether you're a long-term investor or an active day
+            trader, our tools provide unmatched transparency, scalability, and
+            performance in the fast-paced digital asset economy.
+          </p>
+        </div>
+
+        <!-- Right side 3D -->
+        <div id="feature-3d-2" class="w-full h-[400px]">
+          <img
+            src="https://static.vecteezy.com/system/resources/thumbnails/049/855/347/small_2x/nature-background-high-resolution-wallpaper-for-a-serene-and-stunning-view-photo.jpg"
+            alt="Crypto Trading"
+            class="rounded-xl mb-6 shadow-lg"
+          />
+        </div>
+      </section>
+
+      <!-- Team Section -->
+      <section class="mt-28 max-w-6xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-10">Meet Our Experts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div class="p-6 rounded-xl bg-white/5 backdrop-blur-sm shadow-lg">
+            <img
+              src="https://via.placeholder.com/200"
+              alt="Team Member"
+              class="rounded-full mx-auto mb-4"
+            />
+            <h3 class="text-xl font-semibold">John Doe</h3>
+            <p class="text-white/70">Chief Analyst</p>
+          </div>
+          <div class="p-6 rounded-xl bg-white/5 backdrop-blur-sm shadow-lg">
+            <img
+              src="https://via.placeholder.com/200"
+              alt="Team Member"
+              class="rounded-full mx-auto mb-4"
+            />
+            <h3 class="text-xl font-semibold">Sarah Lee</h3>
+            <p class="text-white/70">Trading Specialist</p>
+          </div>
+          <div class="p-6 rounded-xl bg-white/5 backdrop-blur-sm shadow-lg">
+            <img
+              src="https://via.placeholder.com/200"
+              alt="Team Member"
+              class="rounded-full mx-auto mb-4"
+            />
+            <h3 class="text-xl font-semibold">Michael Chen</h3>
+            <p class="text-white/70">Market Strategist</p>
+          </div>
+        </div>
+      </section>
+      <section id="advanced" class="min-h-[120svh] flex items-center">
+        <div class="mx-auto max-w-7xl px-7">
+          <div class="gap-12 items-center">
+            <div>
+              <h2 class="text-5xl md:text-8xl font-bold mb-6">
+                Advanced Interactions
+              </h2>
+              <p class="text-white/80 text-5xl max-w-6xl mb-8">
+                Experience complex morphing shapes, orbital mechanics, and
+                dynamic lighting that creates an ever-changing 3D environment.
+              </p>
+              <div class="space-y-4 text-3xl">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                  <span class="text-white/70"
+                    >Mouse-responsive shape repulsion</span
+                  >
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                  <span class="text-white/70"
+                    >Dynamic color cycling lighting</span
+                  >
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-pink-400 rounded-full"></div>
+                  <span class="text-white/70">Particle trail systems</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                  <span class="text-white/70"
+                    >Dynamic color cycling lighting</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- <div class="relative">
+              <div
+                class="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-white/10 flex items-center justify-center"
+              >
+                <div class="text-center">
+                  <div
+                    class="w-13 h-13 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mx-auto mb-4 animate-spin"
+                  ></div>
+                  <p class="text-white/60">Interactive 3D Elements</p>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </section>
+      <section id="advanced" class="min-h-[120svh] flex items-center">
+        <div class="mx-auto max-w-7xl px-7">
+          <div class="gap-12 items-center">
+            <div>
+              <h2 class="text-5xl md:text-8xl font-bold mb-6">
+                Advanced Interactions
+              </h2>
+              <p class="text-white/80 text-5xl max-w-6xl mb-8">
+                Experience complex morphing shapes, orbital mechanics, and
+                dynamic lighting that creates an ever-changing 3D environment.
+              </p>
+              <div class="space-y-4 text-3xl">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                  <span class="text-white/70"
+                    >Mouse-responsive shape repulsion</span
+                  >
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                  <span class="text-white/70"
+                    >Dynamic color cycling lighting</span
+                  >
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-pink-400 rounded-full"></div>
+                  <span class="text-white/70">Particle trail systems</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                  <span class="text-white/70"
+                    >Dynamic color cycling lighting</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- <div class="relative">
+              <div
+                class="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-white/10 flex items-center justify-center"
+              >
+                <div class="text-center">
+                  <div
+                    class="w-13 h-13 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mx-auto mb-4 animate-spin"
+                  ></div>
+                  <p class="text-white/60">Interactive 3D Elements</p>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section id="cta" class="mt-28 text-center">
+        <h2 class="text-4xl font-bold mb-6">Ready to Trade Smarter?</h2>
+        <p class="text-white/70 mb-8">
+          Join Mount Trading today and experience the future of digital markets.
+        </p>
+        <a
+          href="#"
+          class="px-8 py-4 bg-gradient-to-r from-pink-500 to-yellow-400 text-black font-bold rounded-full shadow-lg hover:scale-105 transition"
+        >
+          Get Started
+        </a>
+      </section>
+    </main>
+    <footer
+      class="relative border-t mt-5 border-white/10 bg-gradient-to-b from-transparent to-black/50 backdrop-blur-sm"
+    >
+      <!-- 3D Footer Background -->
+      <div id="footer-3d-canvas" class="absolute inset-0 -z-10"></div>
+
+      <div class="mx-auto max-w-7xl px-6 py-16">
+        <!-- Main Footer Content -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <!-- Company Details -->
+          <div class="space-y-6">
+            <h3
+              class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+            >
+              TechVision 3D
+            </h3>
+            <p class="text-white/80 leading-relaxed">
+              Pioneering the future of interactive 3D web experiences. We create
+              immersive digital environments that captivate and engage users
+              through cutting-edge technology.
+            </p>
+            <div class="flex space-x-4">
+              <div
+                class="footer-icon w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+              >
+                <span class="text-white font-bold">T</span>
+              </div>
+              <div
+                class="footer-icon w-10 h-10 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+              >
+                <span class="text-white font-bold">3D</span>
+              </div>
+              <div
+                class="footer-icon w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+              >
+                <span class="text-white font-bold">∞</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="space-y-6">
+            <h4 class="text-xl font-semibold text-white">Quick Links</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#intro"
+                  class="text-white/70 hover:text-blue-400 transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#features"
+                  class="text-white/70 hover:text-blue-400 transition-colors"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#advanced"
+                  class="text-white/70 hover:text-blue-400 transition-colors"
+                  >Advanced</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#cta"
+                  class="text-white/70 hover:text-blue-400 transition-colors"
+                  >Get Started</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-blue-400 transition-colors"
+                  >Portfolio</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-blue-400 transition-colors"
+                  >Blog</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Company Location & Contact -->
+          <div class="space-y-6">
+            <h4 class="text-xl font-semibold text-white">Contact Info</h4>
+            <div class="space-y-4">
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-6 h-6 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <span class="text-white text-xs">📍</span>
+                </div>
+                <div>
+                  <p class="text-white/80 font-medium">Headquarters</p>
+                  <p class="text-white/60 text-sm">
+                    123 Innovation Drive<br />Tech Valley, CA 94000
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-6 h-6 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <span class="text-white text-xs">📧</span>
+                </div>
+                <div>
+                  <p class="text-white/80 font-medium">Email</p>
+                  <p class="text-white/60 text-sm">hello@techvision3d.com</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-6 h-6 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <span class="text-white text-xs">📞</span>
+                </div>
+                <div>
+                  <p class="text-white/80 font-medium">Phone</p>
+                  <p class="text-white/60 text-sm">+1 (555) 123-4567</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="space-y-6">
+            <h4 class="text-xl font-semibold text-white">Get In Touch</h4>
+            <form class="contact-form space-y-4">
+              <div>
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition-all"
+                />
+              </div>
+              <div>
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition-all"
+                />
+              </div>
+              <div>
+                <textarea
+                  placeholder="Your Message"
+                  rows="3"
+                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition-all resize-none"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all transform hover:scale-105"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Disclaimer & Legal -->
+        <div class="border-t border-white/10 pt-8 mb-8">
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h5 class="text-lg font-semibold text-white mb-4">Disclaimer</h5>
+              <p class="text-white/60 text-sm leading-relaxed">
+                This website demonstrates advanced 3D web technologies including
+                Three.js, WebGL, and interactive animations. All content is for
+                demonstration purposes. Performance may vary based on device
+                capabilities and browser support.
+              </p>
+            </div>
+            <div>
+              <h5 class="text-lg font-semibold text-white mb-4">
+                Technology Stack
+              </h5>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs"
+                  >Three.js</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs"
+                  >WebGL</span
+                >
+                <span
+                  class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-full text-xs"
+                  >Vite</span
+                >
+                <span
+                  class="px-3 py-1 bg-red-500/20 text-red-300 rounded-full text-xs"
+                  >JavaScript ES6</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
+        >
+          <div class="text-white/60 text-sm">
+            © 2024 TechVision 3D. All rights reserved. | Built with ❤️ and
+            Three.js
+          </div>
+          <div class="flex space-x-6">
+            <a
+              href="#"
+              class="text-white/60 hover:text-white transition-colors text-sm"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-white/60 hover:text-white transition-colors text-sm"
+              >Terms of Service</a
+            >
+            <a
+              href="#"
+              class="text-white/60 hover:text-white transition-colors text-sm"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const cursor = document.getElementById("cursor");
+
+      window.addEventListener("mousemove", (e) => {
+        cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      });
+    </script>
+
+    <!-- THREE.JS BACKGROUND -->
+    <script type="module" src="/src/js/mountTrading.js"></script>
+    <!-- <script type="module" src="/src/js/mountCapital.js"></script> -->
+
+    <script type="module" src="/src/js/header.js"></script>
+  </body>
+</html>

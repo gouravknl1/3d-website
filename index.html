@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Scroll Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        background: #0a0a0a;
+        color: white;
+        font-family: sans-serif;
+        overflow-x: hidden;
+      }
+      canvas {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -50;
+        pointer-events: none;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Footer 3D Canvas */
+      #footer-3d-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* Footer Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+        }
+      }
+
+      .footer-icon {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .footer-icon:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+
+      .footer-icon:nth-child(3) {
+        animation-delay: 1s;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      /* Scroll animations */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #3b82f6; /* Tailwind blue-500 */
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: transform 0.08s linear;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+        z-index: 9999;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cursor"></div>
+    <div id="app" class="relative min-h-screen text-white">
+      <!-- Background Three.js Canvas -->
+      <canvas id="three-canvas" class="fixed inset-0 -z-50"></canvas>
+
+      <!-- Header -->
+      <header
+        id="mainHeader"
+        class="fixed top-[15%] left-0 right-0 mx-20 z-50 rounded-2xl overflow-hidden shadow-xl transition-all duration-500"
+        style="
+          height: 80px;
+          background: transparent;
+          backdrop-filter: blur(12px);
+        "
+      >
+        <div
+          class="absolute inset-0 flex items-center justify-around px-3 text-white z-10"
+        >
+          <a
+            href="/"
+            class="text-2xl hover:text-indigo-400 md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent"
+          >
+            MOUNT FORT
+          </a>
+          <a
+            href="/src/components/mount_capital.html"
+            class="text-2xl hover:text-indigo-400 md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent"
+          >
+            MOUNT CAPITAL
+          </a>
+          <a
+            href="/src/components/mount_trading.html"
+            class="text-2xl hover:text-indigo-400 md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent"
+          >
+            MOUNT TRADING
+          </a>
+          <nav class="hidden md:flex gap-8 text-lg font-medium">
+            <a
+              href="./src/components/menu.html"
+              class="text-2xl md:tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent hover:text-indigo-400"
+              >MENU</a
+            >
+          </nav>
+        </div>
+      </header>
+
+      <!-- Brand Block: centered between header and intro -->
+      <section
+        aria-label="brand"
+        style="margin-top: 350px"
+        class="relative mt-8 mb-8"
+      >
+        <div class="mx-auto max-w-4xl px-6">
+          <div
+            class="rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-5 md:gap-6"
+          >
+            <!-- Logo -->
+            <div class="shrink-0">
+              <img
+                src="https://png.pngtree.com/png-vector/20220417/ourmid/pngtree-women-nature-logo-png-image_4546651.png"
+                alt="Company Logo"
+                class="h-16 w-16 md:h-20 md:w-20 rounded-xl ring-2 ring-gray-200 shadow-lg"
+              />
+            </div>
+
+            <!-- Text -->
+            <div class="text-center">
+              <h1
+                style="color: #2a4e8a"
+                class="text-3xl md:text-6xl tracking-wider md:tracking-widest"
+              >
+                TechVision 3D
+              </h1>
+              <!-- <p class="mt-2 text-sm md:text-base text-gray-600">
+                Immersive WebGL experiences with dynamic 3D backgrounds and
+                smooth scroll animations.
+              </p> -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content -->
+      <main class="relative">
+        <!-- Section 1: Intro -->
+        <section
+          id="intro"
+          style="color: #2a4e8a"
+          class="min-h-[100svh] flex items-center"
+        >
+          <div class="mx-auto max-w-7xl mt-5 px-6">
+            <h2 class="text-5xl md:text-8xl font-bold tracking-tight">
+              Immersive 3D Experience
+            </h2>
+            <p class="mt-5 max-w-3xl md:text-5xl">
+              Experience a fully interactive 3D world that responds to your
+              scroll and mouse movement. Watch as geometric shapes dance and
+              morph in real-time.
+            </p>
+            <div class="mt-8 flex gap-4">
+              <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+              <div
+                class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"
+                style="animation-delay: 0.5s"
+              ></div>
+              <div
+                class="w-3 h-3 bg-green-500 rounded-full animate-pulse"
+                style="animation-delay: 1s"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Features -->
+        <section
+          id="features"
+          style="color: #2a4e8a"
+          class="min-h-[120svh] grid place-items-center"
+        >
+          <div class="mx-auto max-w-8xl px-6 grid md:grid-cols-3 gap-8 w-full">
+            <div
+              class="rounded-xl border border-white/10 p-8 bg-white/5 backdrop-blur-sm"
+            >
+              <div
+                class="w-15 h-10 bg-gradient-to-r from-red-500 to-pink-500 rounded-lg mb-4"
+              ></div>
+              <h3 class="text-4xl font-semibold mb-3">Smooth Scroll Physics</h3>
+              <p class="text-3xl">
+                Advanced momentum-based scrolling with damping and acceleration
+                for fluid movement.
+              </p>
+            </div>
+            <div
+              class="rounded-xl border border-white/10 p-8 bg-white/5 backdrop-blur-sm"
+            >
+              <div
+                class="w-15 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg mb-4"
+              ></div>
+              <h3 class="text-4xl font-semibold mb-3">Dynamic 3D Models</h3>
+              <p class="text-3xl">
+                Over 40 interactive 3D shapes with morphing, orbital motion, and
+                wireframe effects.
+              </p>
+            </div>
+            <div
+              class="rounded-xl border border-white/10 p-8 bg-white/5 backdrop-blur-sm"
+            >
+              <div
+                class="w-15 h-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg mb-4"
+              ></div>
+              <h3 class="text-4xl font-semibold mb-3">
+                Scroll-Based Animation
+              </h3>
+              <p class="text-3xl">
+                Complex animations triggered by scroll position with
+                section-based visibility.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Advanced -->
+        <section
+          id="advanced"
+          style="color: #2a4e8a"
+          class="min-h-[120svh] flex items-center"
+        >
+          <div class="mx-auto max-w-7xl px-7">
+            <div class="gap-12 items-center">
+              <div>
+                <h2 class="text-5xl md:text-8xl font-bold mb-6">
+                  Advanced Interactions
+                </h2>
+                <p class="text-5xl max-w-6xl mb-8">
+                  Experience complex morphing shapes, orbital mechanics, and
+                  dynamic lighting that creates an ever-changing 3D environment.
+                </p>
+                <div class="space-y-4 text-3xl">
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    <span class="">Mouse-responsive shape repulsion</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                    <span class="">Dynamic color cycling lighting</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-pink-400 rounded-full"></div>
+                    <span class="">Particle trail systems</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                    <span class="">Dynamic color cycling lighting</span>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="relative">
+                <div
+                  class="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-white/10 flex items-center justify-center"
+                >
+                  <div class="text-center">
+                    <div
+                      class="w-13 h-13 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mx-auto mb-4 animate-spin"
+                    ></div>
+                    <p class="text-white/60">Interactive 3D Elements</p>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </section>
+        <section
+          id="advanced"
+          style="color: #2a4e8a"
+          class="min-h-[120svh] flex items-center"
+        >
+          <div class="mx-auto max-w-7xl px-7">
+            <div class="gap-12 items-center">
+              <div>
+                <h2 class="text-5xl md:text-8xl font-bold mb-6">
+                  Advanced Interactions
+                </h2>
+                <p class="text-5xl max-w-6xl mb-8">
+                  Experience complex morphing shapes, orbital mechanics, and
+                  dynamic lighting that creates an ever-changing 3D environment.
+                </p>
+                <div class="space-y-4 text-3xl">
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    <span class="">Mouse-responsive shape repulsion</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                    <span class="">Dynamic color cycling lighting</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-pink-400 rounded-full"></div>
+                    <span class="">Particle trail systems</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                    <span class="">Dynamic color cycling lighting</span>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="relative">
+                <div
+                  class="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-white/10 flex items-center justify-center"
+                >
+                  <div class="text-center">
+                    <div
+                      class="w-13 h-13 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mx-auto mb-4 animate-spin"
+                    ></div>
+                    <p class="text-white/60">Interactive 3D Elements</p>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Final -->
+        <section
+          id="cta"
+          style="color: #2a4e8a"
+          class="[100svh] flex items-center"
+        >
+          <div class="mx-auto max-w-5xl px-6 text-center">
+            <h2 class="text-4xl md:text-6xl font-semibold mb-6">
+              Ready to Explore?
+            </h2>
+            <p class="mt-4 max-w-4xl text-2xl mx-auto mb-8">
+              This complex 3D environment demonstrates advanced WebGL
+              techniques, smooth scrolling physics, and interactive animations.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="#intro"
+                class="inline-block px-8 py-4 rounded-lg bg-white text-neutral-900 font-medium hover:bg-white/90 transition-all"
+                >Back to Top</a
+              >
+              <button
+                onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                class="inline-block px-8 py-4 rounded-lg border border-white/20 text-white font-medium hover:bg-white/10 transition-all"
+              >
+                Reset Experience
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Enhanced Footer with 3D Animations -->
+      <footer
+        class="relative border-t border-white/10 bg-gradient-to-b from-transparent to-black/50 backdrop-blur-sm"
+      >
+        <!-- 3D Footer Background -->
+        <div id="footer-3d-canvas" class="absolute inset-0 -z-10"></div>
+
+        <div class="mx-auto max-w-7xl px-6 py-16">
+          <!-- Main Footer Content -->
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <!-- Company Details -->
+            <div class="space-y-6">
+              <h3
+                class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+              >
+                TechVision 3D
+              </h3>
+              <p class="text-white/80 leading-relaxed">
+                Pioneering the future of interactive 3D web experiences. We
+                create immersive digital environments that captivate and engage
+                users through cutting-edge technology.
+              </p>
+              <div class="flex space-x-4">
+                <div
+                  class="footer-icon w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+                >
+                  <span class="text-white font-bold">T</span>
+                </div>
+                <div
+                  class="footer-icon w-10 h-10 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+                >
+                  <span class="text-white font-bold">3D</span>
+                </div>
+                <div
+                  class="footer-icon w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+                >
+                  <span class="text-white font-bold">∞</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-6">
+              <h4 class="text-xl font-semibold text-white">Quick Links</h4>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#intro"
+                    class="text-white/70 hover:text-blue-400 transition-colors"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#features"
+                    class="text-white/70 hover:text-blue-400 transition-colors"
+                    >Features</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#advanced"
+                    class="text-white/70 hover:text-blue-400 transition-colors"
+                    >Advanced</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#cta"
+                    class="text-white/70 hover:text-blue-400 transition-colors"
+                    >Get Started</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-white/70 hover:text-blue-400 transition-colors"
+                    >Portfolio</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-white/70 hover:text-blue-400 transition-colors"
+                    >Blog</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Company Location & Contact -->
+            <div class="space-y-6">
+              <h4 class="text-xl font-semibold text-white">Contact Info</h4>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-6 h-6 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+                  >
+                    <span class="text-white text-xs">📍</span>
+                  </div>
+                  <div>
+                    <p class="text-white/80 font-medium">Headquarters</p>
+                    <p class="text-white/60 text-sm">
+                      123 Innovation Drive<br />Tech Valley, CA 94000
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-6 h-6 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+                  >
+                    <span class="text-white text-xs">📧</span>
+                  </div>
+                  <div>
+                    <p class="text-white/80 font-medium">Email</p>
+                    <p class="text-white/60 text-sm">hello@techvision3d.com</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-6 h-6 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+                  >
+                    <span class="text-white text-xs">📞</span>
+                  </div>
+                  <div>
+                    <p class="text-white/80 font-medium">Phone</p>
+                    <p class="text-white/60 text-sm">+1 (555) 123-4567</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="space-y-6">
+              <h4 class="text-xl font-semibold text-white">Get In Touch</h4>
+              <form class="contact-form space-y-4">
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Your Name"
+                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition-all"
+                  />
+                </div>
+                <div>
+                  <input
+                    type="email"
+                    placeholder="Your Email"
+                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition-all"
+                  />
+                </div>
+                <div>
+                  <textarea
+                    placeholder="Your Message"
+                    rows="3"
+                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition-all resize-none"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all transform hover:scale-105"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Disclaimer & Legal -->
+          <div class="border-t border-white/10 pt-8 mb-8">
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h5 class="text-lg font-semibold text-white mb-4">
+                  Disclaimer
+                </h5>
+                <p class="text-white/60 text-sm leading-relaxed">
+                  This website demonstrates advanced 3D web technologies
+                  including Three.js, WebGL, and interactive animations. All
+                  content is for demonstration purposes. Performance may vary
+                  based on device capabilities and browser support.
+                </p>
+              </div>
+              <div>
+                <h5 class="text-lg font-semibold text-white mb-4">
+                  Technology Stack
+                </h5>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs"
+                    >Three.js</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs"
+                    >WebGL</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs"
+                    >Tailwind CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-full text-xs"
+                    >Vite</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-red-500/20 text-red-300 rounded-full text-xs"
+                    >JavaScript ES6</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div
+            class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
+          >
+            <div class="text-white/60 text-sm">
+              © 2024 TechVision 3D. All rights reserved. | Built with ❤️ and
+              Three.js
+            </div>
+            <div class="flex space-x-6">
+              <a
+                href="#"
+                class="text-white/60 hover:text-white transition-colors text-sm"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-white/60 hover:text-white transition-colors text-sm"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-white/60 hover:text-white transition-colors text-sm"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const cursor = document.getElementById("cursor");
+
+      window.addEventListener("mousemove", (e) => {
+        cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      });
+    </script>
+
+    <!-- Import external Three.js logic -->
+    <script type="module" src="../src/js/mountFort.js"></script>
+    <!-- <script type="module" src="/src/js/mountCapital.js"></script> -->
+
+    <script type="module" src="./src/js/header.js"></script>
+  </body>
+</html>

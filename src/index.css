@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* custom cursor styles */
+#cursor {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #fff, #a78bfa 60%, transparent 60%);
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, width 0.15s ease, height 0.15s ease;
+}
+
+/* hover scale for interactive elements */
+a:hover ~ #cursor,
+button:hover ~ #cursor {
+  width: 24px;
+  height: 24px;
+}
+
+#cursor-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255,255,255,0.6);
+  box-shadow: 0 0 40px 6px rgba(124, 58, 237, 0.45), inset 0 0 24px rgba(255,255,255,0.25);
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease-out, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  opacity: 0.9;
+}
